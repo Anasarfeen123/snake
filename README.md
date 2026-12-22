@@ -1,76 +1,55 @@
-# 🐍 Snake AI with Pygame
+# Snake, with a bot that plays itself
 
-A classic Snake game built using **Python** and **Pygame**, featuring an **AI bot** that can play automatically using **Greedy** and **A*** search algorithms.  
+The classic game in Python and Pygame. Play it yourself, or switch on autoplay and watch the bot find its way to the food with A\* search.
 
----
+<p align="center"><img src="img_1.png" width="520" alt="A game of Snake"></p>
 
-## 🚀 Features
-- Play manually with arrow keys 🕹️  
-- Toggle **Autoplay AI** mode (Greedy or A*) 🤖  
-- Dynamic **food spawning** that avoids the snake and walls 🍎  
-- Adjustable **speed control** ⚡  
-- Path visualization when AI is enabled 🟩  
-- Simple **score system** and **Game Over** screen 💀  
+## Run it
 
----
+You need Python 3.10 or newer.
 
-## 🎮 Controls
+```bash
+git clone https://github.com/Anasarfeen123/snake.git
+cd snake
+pip install -r requirements.txt
+python main.py
+```
+
+## Controls
+
 | Key | Action |
-|-----|--------|
-| `Arrow Keys` | Move snake (manual mode) |
-| `A` | Pause/Unpause |
-| `I` | Toggle Autoplay AI |
-| `O` | Increase speed |
-| `P` | Decrease speed |
-| `R` | Restart game |
-| `Q` | Quit game |
+|---|---|
+| Arrow keys | Steer |
+| <kbd>I</kbd> | Turn autoplay on or off |
+| <kbd>V</kbd> | Show the bot's suggested path while you play |
+| <kbd>O</kbd> / <kbd>P</kbd> | Faster / slower |
+| <kbd>A</kbd> | Pause or resume |
+| <kbd>R</kbd> | Restart |
+| <kbd>Q</kbd> | Quit |
 
----
+## How the bot thinks
 
-## 🧠 AI Algorithms
-- **Greedy Search** → always moves closer to the food (short-sighted, can trap itself).  
-- **A*** Search → smarter pathfinding that balances distance and cost.  
-- Fallback: **tail-following** and **safe random moves** to avoid crashing.
+- **A\* search** finds a short path to the food that avoids walls and the snake's own body.
+- **Greedy search**, the simpler option, always steps closer to the food. It's quick, but can trap itself.
+- **When there's no path**, it follows its own tail or makes a safe move until one opens up.
 
----
+<p align="center">
+  <img src="img_2.png" width="49%" alt="Snake in play">
+  <img src="img_3.png" width="49%" alt="Snake in play">
+</p>
 
-## 🗂️ Project Structure
-```
-├── main.py       # Entry point – runs the game loop
-├── snake.py      # Snake logic (movement, growth, collisions)
-├── food.py       # Food spawning & drawing
-├── grid.py       # Grid rendering, coordinate handling, path drawing
-├── algo.py       # Snake AI algorithms (Greedy, A*)
-```
+## How it's organised
 
----
+| File | What it does |
+|---|---|
+| `main.py` | Game loop and controls |
+| `snake.py` | Movement, growth and collisions |
+| `food.py` | Places food away from walls and the snake |
+| `grid.py` | Draws the board and the bot's path |
+| `algo.py` | The search algorithms |
 
-## ⚡ Installation & Run
-1. Clone this repo:
-   ```bash
-   git clone <your-repo-url>
-   cd snake
-   ```
-2. Install dependencies:
-   ```bash
-   pip install pygame
-   ```
-3. Run the game:
-   ```bash
-   python main.py
-   ```
+## Ideas for later
 
----
-
-## 🖼️ Screenshots
-![alt text](img_1.png)
-![alt text](img_2.png)
-![alt text](img_3.png)
-
----
-
-## 📝 To-Do / Improvements
-- Smarter AI (Hamiltonian cycle, survival strategies).  
-- Add multiple difficulty levels.  
-- High-score saving system.  
-- Sound effects & animations.  
+- A bot that can fill the whole board, using a Hamiltonian cycle
+- Saved high scores
+- Sound effects
