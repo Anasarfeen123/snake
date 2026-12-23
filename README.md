@@ -1,8 +1,14 @@
+<div align="center">
+
 # Snake, with a bot that plays itself
 
 The classic game in Python and Pygame. Play it yourself, or switch on autoplay and watch the bot find its way to the food with A\* search.
 
-<p align="center"><img src="img_1.png" width="520" alt="A game of Snake"></p>
+[![Play the browser version](https://img.shields.io/badge/Play%20the%20browser%20version-a84b00?style=for-the-badge)](https://anasarfeen123.github.io/arcade/)
+
+<img src="img_1.png" width="520" alt="A game of Snake">
+
+</div>
 
 ## Run it
 
